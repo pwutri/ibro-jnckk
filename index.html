@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🤍</title>
+
+  <!-- WAJIB BUAT HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div class="lock-screen" id="lock">
+  <h1>For Someone Special 💐</h1>
+  <p>Masukin password dulu yaa</p>
+
+  <input
+    type="password"
+    id="password"
+    placeholder="••••••"
+    autocomplete="off"
+  >
+
+  <button type="button" onclick="unlock()">Unlock 💗</button>
+  <p id="error"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content hidden" id="content">
+
+  <audio id="bgm" src="about-you.mpeg" loop></audio>
+
+  <!-- LOVE RANDOM -->
+  <div id="love-container"></div>
+
+  <div class="card">
+    <h2>Hey you 🤍</h2>
+    <p id="typing"></p>
+
+    <div class="buttons">
+      <button type="button" onclick="answer('YES')">Yes 💕</button>
+      <button type="button" onclick="answer('NO')">No 🙂</button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup hidden" id="popup">
+  <div class="popup-box" id="popupText"></div>
+</div>
+
+<script>
+/* UNLOCK */
+function unlock() {
+  const pw = document.getElementById("password").value;
+
+  if (pw === "112026") {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("content").classList.remove("hidden");
+
+    const audio = document.getElementById("bgm");
+    audio.volume = 0.8;
+    audio.play().catch(() => {});
+
+    if (navigator.vibrate) {
+      navigator.vibrate([60, 40, 60]);
+    }
+
+    startTyping();
+    startLove();
+  } else {
+    document.getElementById("error").innerText = "password salah 😣";
+  }
+}
+
+/* TYPING EFFECT */
+const text = `honestly… aku suka kamu.
+sejak kita deket, kamu jadi bagian dari hari aku.
+
+i know you’re scared, and that’s okay.
+no rush, no pressure 🤍
+
+so tonight,
+do you wanna try with me?`;
+
+let i = 0;
+function startTyping() {
+  if (i < text.length) {
+    const el = document.getElementById("typing");
+    el.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+    i++;
+    setTimeout(startTyping, 40);
+  }
+}
+
+/* LOVE RANDOM */
+function startLove() {
+  setInterval(() => {
+    const love = document.createElement("div");
+    love.className = "love";
+    love.innerText = ["💗","💖","💕","💓","💞"][Math.floor(Math.random() * 5)];
+    love.style.left = Math.random() * 100 + "vw";
+    love.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.getElementById("love-container").appendChild(love);
+    setTimeout(() => love.remove(), 9000);
+  }, 300);
+}
+
+/* ANSWER */
+function answer(ans) {
+  const popup = document.getElementById("popup");
+  const box = document.getElementById("popupText");
+
+  if (ans === "YES") {
+    box.innerHTML = "thank you for choosing me 🤍<br>i’ll take care of this feeling.";
+  } else {
+    box.innerHTML = "thank you for being honest 🤍<br>i respect you, always.";
+  }
+
+  popup.classList.remove("hidden");
+
+  const nomorWA = "628XXXXXXXXX"; // GANTI NO WA KAMU
+  const pesan = encodeURIComponent(
+    "Jawabanku: " + ans + "\nAku udah buka halaman kamu 🤍"
+  );
+
+  window.open(`https://wa.me/${nomorWA}?text=${pesan}`, "_blank");
+}
+</script>
+
+</body>
+</html>
